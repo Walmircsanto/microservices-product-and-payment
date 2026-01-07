@@ -1,6 +1,6 @@
 # Microserviços - Payment & Product APIs
 
-Este projeto contém dois microserviços desenvolvidos em NestJS que trabalham em conjunto para gerenciar produtos e pagamentos.
+Este projeto contém dois microserviços desenvolvidos em NestJS que trabalham em conjunto. Com intuito de simular uma operação assincrona no processo de compra de um produto e validação do pagamento.
 
 ## 📋 Pré-requisitos
 
@@ -89,6 +89,7 @@ A API Payment estará disponível em: `http://localhost:4000`
 ## ⚙️ Variáveis de Ambiente
 
 ### API Product (.env)
+
 ```env
 POSTGRES_HOST=localhost
 POSTGRES_PORT=5432
@@ -103,6 +104,7 @@ RABBIT_MQ_QUEUE=process_payment_queue
 ```
 
 ### API Payment (.env)
+
 ```env
 BD_HOST=localhost
 BD_PORT=5432
@@ -137,12 +139,14 @@ Para ambas as APIs:
 ## 🌐 Endpoints Principais
 
 ### API Product (http://localhost:3000)
+
 - `GET /products` - Lista produtos
 - `POST /products` - Cria produto
 - `POST /users` - Cria usuário
 - `POST /buy-products` - Processa compra
 
 ### API Payment (http://localhost:4000)
+
 - `POST /cards` - Cria cartão
 - `GET /cards` - Lista cartões
 - Processamento de pagamentos via RabbitMQ
@@ -154,15 +158,18 @@ As APIs se comunicam através do **RabbitMQ** usando a fila `process_payment_que
 ## 🚨 Solução de Problemas
 
 ### Erro de Conexão com Banco
+
 - Verifique se o PostgreSQL está rodando
 - Confirme as credenciais no arquivo .env
 - Certifique-se de que os bancos `product` e `payment` existem
 
 ### Erro de Conexão com Redis
+
 - Verifique se o Redis está rodando: `redis-cli ping`
 - Confirme a porta no arquivo .env
 
 ### Erro de Conexão com RabbitMQ
+
 - Verifique se o RabbitMQ está rodando
 - Acesse o painel admin em: `http://localhost:15672` (guest/guest)
 
