@@ -14,6 +14,8 @@ Antes de executar as APIs, certifique-se de ter instalado:
 
 ## 🏗️ Arquitetura
 
+![Arquitetura dos Microserviços](image/arquitetu-microservices.png)
+
 - **API Product** (Porta 3000): Gerencia produtos, usuários e compras
 - **API Payment** (Porta 4000): Processa pagamentos e gerencia cartões
 
